@@ -1,0 +1,5 @@
+NN-M: /home/suno/research/neuralyarn/checkpoints/fleece/model_m.pth
+[1] slide 7 (normal-based theta 65, phi -85): wi(yarn) = (4.5, 154.9) deg, 980,000 samples, acceptance 0.68: TV(chain, exact) 0.025, TV(chain, chain) 0.035  (84s)
+[1] yarn theta 0, phi 90 (normal incidence): wi(yarn) = (0.0, 90.0) deg, 980,000 samples, acceptance 0.66: TV(chain, exact) 0.034, TV(chain, chain) 0.047  (89s)
+[1] yarn theta -50, phi 30: wi(yarn) = (-50.0, 30.0) deg, 980,000 samples, acceptance 0.48: TV(chain, exact) 0.029, TV(chain, chain) 0.043  (87s)
+[2] short 4-D run: 980,000 samples in 42s; phi_i range (0.0, 180.0) deg, theta_i range (-90.0, 90.0) deg; production run (10000 + 40000 steps) ~ 14 min

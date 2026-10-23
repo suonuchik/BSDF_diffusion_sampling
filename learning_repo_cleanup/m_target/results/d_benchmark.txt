@@ -1,0 +1,11 @@
+device cuda (NVIDIA GeForce RTX 3080), N = 262144
+diffusion sample + forward PDF (T=8)           95.50 ms per batch      364.3 ns per sample
+diffusion inverse-ODE PDF (T=8)                55.47 ms per batch      211.6 ns per sample
+diffusion sample + forward PDF (T=4)           66.40 ms per batch      253.3 ns per sample
+diffusion inverse-ODE PDF (T=4)                38.91 ms per batch      148.4 ns per sample
+NN-M eval                                       1.80 ms per batch        6.9 ns per sample
+analytic lobe sample                            0.98 ms per batch        3.7 ns per sample
+analytic lobe PDF                               0.68 ms per batch        2.6 ns per sample
+per BSDF sample, fixed plugin, T=8 (sample + 3 inverse PDFs)     999.1 ns
+per BSDF sample, fixed plugin, T=4 (sample + 3 inverse PDFs)     698.6 ns
+per BSDF sample, analytic lobe (sample + PDF)                      6.3 ns
