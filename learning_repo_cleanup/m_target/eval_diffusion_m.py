@@ -1,7 +1,7 @@
 """Week 3 / 4: distribution-level evaluation of the diffusion sampler trained on M (train_m.py).
 
 Same grids and metrics as neuralyarn/analysis/m_target/c_eval_baselines.py, so the rows can be put in the same table:
-  target p*(wo|wi) = Y(NN-M) / ∫Y dω (lobe.target_pdf, NN-M = neuralyarn/checkpoints/fleece_fixed),
+  target p*(wo|wi) = Y(NN-M) / ∫Y dω (lobe.target_pdf, NN-M = neuralyarn/checkpoints/<material>_fixed),
   wi on lobe.wi_grid(18, 16), wo on lobe.wo_grid(180, 360); KL(p*||q) and relative variance ∫p*^2/q dω - 1.
 The sampler density q at a direction = sum over the two yarn-chart points of that direction of the inverse-ODE density,
 divided by cos(theta) (solid angle), exactly what the fixed MyYarnBSDF.pdf() returns.  Reported with q renormalised on
@@ -13,7 +13,7 @@ Extra checks:
   * forward vs inverse PDF of the same samples (median, 5-95 % range)
   * heat maps at the slide-7 incident direction: NN-M target, diffusion sampler, paper lobe (fit_pdf parameters)
 
-Usage (conda env bsdf35):  python eval_diffusion_m.py [--tag m_fleece_fixed] [--T 8 4] [--network rectify|simpler]
+Usage (conda env bsdf35):  python eval_diffusion_m.py [--tag m_fleece_fixed] [--T 8 4] [--network rectify|simpler] [--material fleece]
 Outputs results/eval_<tag>_<network>.json, results/eval_<tag>_<network>_per_wi.csv, figures/eval_<tag>_<network>.png
 """
 import argparse
@@ -39,10 +39,11 @@ import paper_lobe as pl  # noqa: E402
 
 dev = torch.device('cuda')
 mbs._torch_device = dev
-MAT = 'fleece_fixed'
+MATERIAL = sys.argv[sys.argv.index('--material') + 1] if '--material' in sys.argv else 'fleece'
+MAT = f'{MATERIAL}_fixed'
 lobe.RETRAINED_MODEL_M[MAT] = os.path.join(NEURALYARN, 'checkpoints', MAT, 'model_m.pth')
 _base = lobe.base_material
-lobe.base_material = lambda m: 'fleece' if m == MAT else _base(m)
+lobe.base_material = lambda m: MATERIAL if m == MAT else _base(m)
 
 
 def yarn_chart(v):
@@ -92,6 +93,7 @@ class Sampler:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--tag', default='m_fleece_fixed')
+    ap.add_argument('--material', default='fleece', help='NN-M target neuralyarn/checkpoints/<material>_fixed')
     ap.add_argument('--T', type=int, nargs='*', default=[8, 4])
     ap.add_argument('--network', default='rectify', choices=['rectify', 'simpler'])
     ap.add_argument('--n_unbiased', type=int, default=1 << 18)
