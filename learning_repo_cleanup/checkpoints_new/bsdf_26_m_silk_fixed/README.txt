@@ -1,0 +1,2 @@
+Diffusion sampler for the M component (NN-M /home/suno/research/neuralyarn/checkpoints/silk_fixed/model_m.pth), trained with m_target/train_m.py, scale 1.0.
+Settings: {'idx': 26, 'num_epochs_pretrain': 10000, 'batchsize_pretrain': 9800000, 'num_epochs_diffusion': 40000, 'batchsize_diffusion': 4900000, 'batchsize_diffusion_complex': 500000, 'num_epochs_rectify': 40000, 'timestep_rectify': 8, 'num_samples_rectify': 1024, 'batchsize_rectify': 16, 'save_iter': 100, 'show_iter': 10}

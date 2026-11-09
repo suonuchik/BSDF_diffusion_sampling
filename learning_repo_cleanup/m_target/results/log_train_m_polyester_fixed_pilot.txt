@@ -1,0 +1,24 @@
+slice 1/10: theta_i in (-90, -72) deg, acceptance 0.308
+slice 2/10: theta_i in (-72, -54) deg, acceptance 0.314
+slice 3/10: theta_i in (-54, -36) deg, acceptance 0.331
+slice 4/10: theta_i in (-36, -18) deg, acceptance 0.375
+slice 5/10: theta_i in (-18, 0) deg, acceptance 0.422
+slice 6/10: theta_i in (0, 18) deg, acceptance 0.411
+slice 7/10: theta_i in (18, 36) deg, acceptance 0.470
+slice 8/10: theta_i in (36, 54) deg, acceptance 0.460
+slice 9/10: theta_i in (54, 72) deg, acceptance 0.460
+slice 10/10: theta_i in (72, 90) deg, acceptance 0.478
+== MCMC done (1960000, 4); phi_i in (0.0, 180.0) deg  (1.4 min)
+Loss 1.5140591860: 100%|██████████| 1000/1000 [01:56<00:00,  8.62it/s]
+Finish training: pretrain
+== pretrain done  (3.3 min)
+Loss 0.5772782564: 100%|██████████| 4000/4000 [11:41<00:00,  5.70it/s]
+Finish training: diffusion simpler
+Loss 0.5784085989: 100%|██████████| 4000/4000 [02:10<00:00, 30.75it/s]
+Finish training: diffusion complex
+== diffusion done  (17.2 min)
+Start training: rectify (M, phi_i in (0, pi))
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loss 0.0023932364: 100%|█████████▉| 3990/4000 [01:41<00:00, 39.25it/s]
+Finish training: rectify
+== rectify done  (18.9 min)
