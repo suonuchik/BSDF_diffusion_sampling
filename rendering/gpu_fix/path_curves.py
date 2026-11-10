@@ -39,7 +39,9 @@ def _is_curve(si):
 
 def mis_weight(a, b):
     a2 = dr.sqr(a)
-    return dr.select(a > 0, a2 / (a2 + dr.sqr(b)), 0)
+    w = dr.select(a > 0, a2 / (a2 + dr.sqr(b)), 0)
+    # as Mitsuba's path.cpp: a tiny pdf (a^2 flushed to 0) with b == 0 gives 0/0
+    return dr.select(dr.isfinite(w), w, 0)
 
 
 class PathCurves(mi.SamplingIntegrator):
