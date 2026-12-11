@@ -118,6 +118,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--spp',  type=int, default=256)
 parser.add_argument('--name', type=str, default='fleece', choices=list(MATERIALS.keys()))
 parser.add_argument('--res',  type=int, default=201, help='Points per fiber curve')
+parser.add_argument('--seed', type=int, default=0,
+                    help='Fiber placement seed (use the same value for NN and physics-based renders)')
 args = parser.parse_args()
 
 mat = MATERIALS[args.name]
@@ -135,6 +137,8 @@ ply = np.stack([
     np.zeros(resolution),
 ], axis=1)
 
+# 繊維配置を固定（NN 版と物理ベース版で同一ジオメトリにするため）
+np.random.seed(args.seed)
 fiber_offset, fiber_radius = cross_section_circle(ply_radius, mat['N'], mat['Rho'])
 fiber_curves = helix(ply, ply_radius, fiber_offset, mat['Alpha'])
 # [N_fibers, resolution-1, 3]
